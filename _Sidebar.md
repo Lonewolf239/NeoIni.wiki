@@ -1,6 +1,5 @@
 <div align="center" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;">
   <div style="margin-bottom: 25px;">
-    <img src="https://raw.githubusercontent.com/Lonewolf239/NeoIni/main/icon.png" width="80" style="border-radius: 12px; display: block; margin: 0 auto;">
     <h3 style="margin: 12px 0 4px;">NeoIni</h3>
   </div>
   <div style="display: flex; flex-direction: column; gap: 12px; margin: 20px 0;">
