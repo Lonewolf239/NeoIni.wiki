@@ -14,5 +14,3 @@ All detailed documentation is maintained as Markdown files in the [repository](h
 | [PROVIDERS.md](https://github.com/Lonewolf239/NeoIni/blob/main/docs/PROVIDERS.md) | Pluggable storage backends. |
 | [ROADMAP.md](https://github.com/Lonewolf239/NeoIni/blob/main/docs/ROADMAP.md) | Future development plans. |
 | [SECURITY.md](https://github.com/Lonewolf239/NeoIni/blob/main/docs/SECURITY.md) | Security policy and reporting. |
-
-For Russian versions, replace the filename suffix with `-RU` (e.g., `API-RU.md`).
