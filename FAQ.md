@@ -1,7 +1,3 @@
-МАКСИМАЛЬНО ПОДРОБНО ПРОСМОТРИ КОД И ДОПИШИ И УЛУЧШИ FAQ НА GIT WIKI
-
-
-
 # Frequently Asked Questions
 
 ## General
