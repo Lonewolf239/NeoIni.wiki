@@ -20,7 +20,7 @@ var doc2 = new NeoIniDocument("file.ini", pwd);
 ## Usage
 
 ### Why are my comments removed in standard mode?
-NeoIni owns the file and strips non‑data content to guarantee integrity. Use [[Human Mode]] if you need to preserve comments.
+NeoIni owns the file and strips non‑data content to guarantee integrity. Use [Human Mode](https://github.com/Lonewolf239/NeoIni/blob/main/docs/HUMAN-MODE.md) if you need to preserve comments.
 
 ### Can I use NeoIni with a database instead of a file?
 Yes – implement `INeoIniProvider` and pass it to the constructor. See [[Documentation Links]] for the provider guide.
