@@ -23,7 +23,7 @@
   </div>
   <hr style="width: 90%; margin: 20px 0;">
   <div style="display: flex; flex-direction: column; gap: 8px;">
-    <a href="https://github.com/Lonewolf239/NeoIni"><img src="https://img.shields.io/github/stars/Lonewolf239/NeoIni?style=flat-square&logo=github&label=Stars"></a>
+    <a href="https://github.com/Lonewolf239/NeoIni/stargazers"><img src="https://img.shields.io/github/stars/Lonewolf239/NeoIni?style=flat-square&logo=github&label=Stars"></a>
     <a href="https://github.com/Lonewolf239/NeoIni/issues"><img src="https://img.shields.io/github/issues/Lonewolf239/NeoIni?style=flat-square&logo=github&label=Issues"></a>
   </div>
 </div>
