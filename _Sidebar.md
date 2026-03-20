@@ -1,6 +1,6 @@
 <div align="center" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;">
   <div style="margin-bottom: 25px;">
-    <img src="https://raw.githubusercontent.com/Lonewolf239/NeoIni/main/icon.png" width="80" style="border-radius: 12px;">
+    <img src="https://raw.githubusercontent.com/Lonewolf239/NeoIni/main/icon.png" width="80" style="border-radius: 12px; display: block; margin: 0 auto;">
     <h3 style="margin: 12px 0 4px;">NeoIni</h3>
   </div>
   <div style="display: flex; flex-direction: column; gap: 12px; margin: 20px 0;">
@@ -24,7 +24,6 @@
   </div>
   <hr style="width: 90%; margin: 20px 0;">
   <div style="display: flex; flex-direction: column; gap: 8px;">
-    <a href="https://www.nuget.org/packages/NeoIni"><img src="https://img.shields.io/nuget/v/NeoIni?style=flat-square&logo=nuget&label=NuGet"></a>
     <a href="https://github.com/Lonewolf239/NeoIni"><img src="https://img.shields.io/github/stars/Lonewolf239/NeoIni?style=flat-square&logo=github&label=Stars"></a>
     <a href="https://github.com/Lonewolf239/NeoIni/issues"><img src="https://img.shields.io/github/issues/Lonewolf239/NeoIni?style=flat-square&logo=github&label=Issues"></a>
   </div>
