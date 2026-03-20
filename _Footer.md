@@ -25,7 +25,7 @@
       </td>
     </tr>
   </table>
-  <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #ccc;">
+  <div style="margin-top: 30px; padding-top: 20px; padding-bottom: 20px; border-top: 2px solid #ccc;">
     <div style="font-size: 1.1em; margin-bottom: 12px;">
       © 2026 <a href="https://github.com/Lonewolf239">Lonewolf239</a> · Version <code>2.0-pre1</code>
     </div>
