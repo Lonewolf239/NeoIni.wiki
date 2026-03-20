@@ -2,7 +2,6 @@
   <div style="margin-bottom: 25px;">
     <img src="https://raw.githubusercontent.com/Lonewolf239/NeoIni/main/icon.png" width="80" style="border-radius: 12px;">
     <h3 style="margin: 12px 0 4px;">NeoIni</h3>
-    <sub style="color: #586069;">v2.0-pre1</sub>
   </div>
   <div style="display: flex; flex-direction: column; gap: 12px; margin: 20px 0;">
     <a href="Home"><img src="https://img.shields.io/badge/Home-2D2D2D?style=for-the-badge&logo=github"></a>
