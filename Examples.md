@@ -6,6 +6,9 @@ Here are a few minimal console programs demonstrating key features of NeoIni. Ea
 
 ## 1. Basic read/write
 
+<details>
+  <summary>⚙️ Code: NeoIni example</summary>
+
 ```csharp
 using NeoIni;
 
@@ -23,9 +26,14 @@ int port = doc.GetValue("Database", "Port", 3306);
 Console.WriteLine($"Host: {host}, Port: {port}");
 ```
 
+</details>
+
 ---
 
 ## 2. Using encryption
+
+<details>
+  <summary>⚙️ Code: NeoIni example</summary>
 
 ```csharp
 using NeoIni;
@@ -40,9 +48,14 @@ using NeoIniDocument doc2 = new("secret.ini", "myStrongPassword");
 Console.WriteLine(doc2.GetValue("User", "Name", ""));
 ```
 
+</details>
+
 ---
 
 ## 3. Hot reload
+
+<details>
+  <summary>⚙️ Code: NeoIni example</summary>
 
 ```csharp
 using NeoIni;
@@ -61,9 +74,14 @@ Thread.Sleep(Timeout.Infinite);
 
 Now edit `config.ini` externally – changes will be picked up automatically.
 
+</details>
+
 ---
 
 ## 4. Object mapping with source generator
+
+<details>
+  <summary>⚙️ Code: NeoIni example</summary>
 
 Create a model class and annotate it:
 
@@ -96,9 +114,14 @@ doc.SaveFile();
 
 No reflection – the source generator creates strongly‑typed code at compile time.
 
+</details>
+
 ---
 
 ## 5. Human‑editable mode
+
+<details>
+  <summary>⚙️ Code: NeoIni example</summary>
 
 Preserve comments and formatting:
 
@@ -109,6 +132,8 @@ var doc = NeoIniDocument.CreateHumanMode("config.ini");
 doc.SetValue("Section", "Key", "Value");
 // The file will keep its original comments and structure.
 ```
+
+</details>
 
 ---
 
