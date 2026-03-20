@@ -5,12 +5,12 @@
     <sub style="color: #586069;">v2.0-pre1</sub>
   </div>
   <div style="display: flex; flex-direction: column; gap: 12px; margin: 20px 0;">
-    <a href="/wiki/Home"><img src="https://img.shields.io/badge/Home-2D2D2D?style=for-the-badge&logo=github"></a>
-    <a href="/wiki/Examples"><img src="https://img.shields.io/badge/Examples-2D2D2D?style=for-the-badge&logo=github"></a>
-    <a href="/wiki/FAQ"><img src="https://img.shields.io/badge/FAQ-2D2D2D?style=for-the-badge&logo=github"></a>
-    <a href="/wiki/Documentation-Links"><img src="https://img.shields.io/badge/Documentation-2D2D2D?style=for-the-badge&logo=github"></a>
-    <a href="/wiki/Migration-Guide-2.0"><img src="https://img.shields.io/badge/Migration-2D2D2D?style=for-the-badge&logo=github"></a>
-    <a href="/wiki/Philosophy"><img src="https://img.shields.io/badge/Philosophy-2D2D2D?style=for-the-badge&logo=github"></a>
+    <a href="Home"><img src="https://img.shields.io/badge/Home-2D2D2D?style=for-the-badge&logo=github"></a>
+    <a href="Examples"><img src="https://img.shields.io/badge/Examples-2D2D2D?style=for-the-badge&logo=github"></a>
+    <a href="FAQ"><img src="https://img.shields.io/badge/FAQ-2D2D2D?style=for-the-badge&logo=github"></a>
+    <a href="Documentation-Links"><img src="https://img.shields.io/badge/Documentation-2D2D2D?style=for-the-badge&logo=github"></a>
+    <a href="Migration-Guide-2.0"><img src="https://img.shields.io/badge/Migration-2D2D2D?style=for-the-badge&logo=github"></a>
+    <a href="Philosophy"><img src="https://img.shields.io/badge/Philosophy-2D2D2D?style=for-the-badge&logo=github"></a>
   </div>
   <hr style="width: 90%; margin: 20px 0;">
   <div style="margin: 10px 0;">
