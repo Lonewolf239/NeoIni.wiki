@@ -19,6 +19,7 @@
       <a href="ЧаВо"><img src="https://img.shields.io/badge/ЧаВо-2D2D2D?style=flat-square&logo=github"></a>
       <a href="Ссылки-на-документацию"><img src="https://img.shields.io/badge/Документация-2D2D2D?style=flat-square&logo=github"></a>
       <a href="Руководство-по-миграции"><img src="https://img.shields.io/badge/Миграция-2D2D2D?style=flat-square&logo=github"></a>
+      <a href="Список-изменений"><img src="https://img.shields.io/badge/Изменения-2D2D2D?style=flat-square&logo=github"></a>
       <a href="Философия"><img src="https://img.shields.io/badge/Философия-2D2D2D?style=flat-square&logo=github"></a>
     </div>
   </div>
