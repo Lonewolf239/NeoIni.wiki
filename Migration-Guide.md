@@ -93,7 +93,8 @@ The `bool autoEncryption` parameter has been replaced with the `EncryptionType` 
 
 Version 3.1 introduces a **breaking change** in the `IEncryptionProvider` interface.
 
-## What changed
+<details>
+<summary><b>📌 What changed</b></summary>
 
 In version 3.0, `IEncryptionProvider` only defined methods for key derivation:
 - `EncryptionParameters GetEncryptionParameters(...)`
@@ -107,17 +108,23 @@ In version 3.1, the interface has been extended with **encryption and decryption
 
 These methods are now called by `NeoIniFileProvider` to perform actual encryption/decryption.
 
-## Why this change
+</details>
+
+<details>
+<summary><b>🎯 Why this change</b></summary>
 
 - **Better separation of concerns**: The file provider no longer contains encryption logic; it delegates to the provider.
 - **Full control for custom providers**: You can now replace not only key derivation but the entire encryption algorithm.
 - **Future‑proofing**: The new interface supports asynchronous operations and cancellation tokens.
 
-## How to migrate custom encryption providers
+</details>
+
+<details>
+<summary><b>🔧 How to migrate custom encryption providers</b></summary>
 
 If you have implemented `IEncryptionProvider` in your code, you must add the new methods.
 
-### Step 1: Add the missing methods
+### Add the missing methods
 
 Implement encryption and decryption according to your algorithm. The built‑in AES provider writes the data in the following order to the stream:
 
@@ -127,16 +134,10 @@ Implement encryption and decryption according to your algorithm. The built‑in 
 
 Your implementation must follow the same order for compatibility with the built‑in file provider (if you plan to exchange files with it). If you are only using your own provider, you may define your own format, but you must be consistent between `Encrypt` and `Decrypt`.
 
-### Step 2: Update constructor calls (no change needed)
+<details>
+<summary><b>📝 Example of a minimal migration</b></summary>
 
-The constructors that accept an `IEncryptionProvider` remain the same:
-```csharp
-new NeoIniDocument(path, myEncryptionProvider);
-```
-
-### Example of a minimal migration
-
-Before (3.0):
+**Before (3.0):**
 ```csharp
 public class MyProvider : IEncryptionProvider
 {
@@ -145,7 +146,7 @@ public class MyProvider : IEncryptionProvider
 }
 ```
 
-After (3.1):
+**After (3.1):**
 ```csharp
 public class MyProvider : IEncryptionProvider
 {
@@ -175,6 +176,10 @@ public class MyProvider : IEncryptionProvider
 ```
 
 For a complete example, see the [Encryption Provider documentation](https://github.com/Lonewolf239/NeoIni/blob/main/docs/ENCRYPTION-PROVIDER.md).
+
+</details>
+
+</details>
 
 </details>
 
