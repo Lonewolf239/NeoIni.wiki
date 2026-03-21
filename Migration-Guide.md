@@ -1,3 +1,5 @@
+# 🔄 Migration Guide · NeoIni
+
 <details>
 <summary><b>Migration Guide: from version 1.x</b></summary>
 
