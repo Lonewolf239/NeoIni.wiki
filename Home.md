@@ -11,5 +11,5 @@ Welcome! This wiki provides practical examples, frequently asked questions, and 
 - [[Roadmap]] — future development plans.
 - [[Philosophy]] — the "Black Box" design principle explained.
 
-## Still have questions?
+### Still have questions?
 Feel free to [open an issue](https://github.com/Lonewolf239/NeoIni/issues) or reach out on Telegram [@an1onime](https://t.me/an1onime).
