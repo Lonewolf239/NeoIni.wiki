@@ -18,7 +18,7 @@ This ensures safe use from multiple threads without additional synchronization i
 <details>
 <summary>❓ Which .NET versions are supported? <b>.NET 6+</b> (click to expand)</summary>
 
-NeoIni 2.0 targets **.NET 6, 7, 8, 9, and 10**. It does **not** support .NET Framework or .NET Standard 2.0.
+NeoIni targets **.NET 6, 7, 8, 9, and 10**. It does **not** support .NET Framework or .NET Standard 2.0.
 
 </details>
 
