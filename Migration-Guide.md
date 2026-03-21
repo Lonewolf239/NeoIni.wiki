@@ -124,8 +124,6 @@ These methods are now called by `NeoIniFileProvider` to perform actual encryptio
 
 If you have implemented `IEncryptionProvider` in your code, you must add the new methods.
 
-### Add the missing methods
-
 Implement encryption and decryption according to your algorithm. The built‑in AES provider writes the data in the following order to the stream:
 
 1. **IV** (16 bytes)
