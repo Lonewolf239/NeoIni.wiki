@@ -49,7 +49,7 @@ If you need to preserve comments and formatting, use **Human Mode** (see [Human 
 <summary>❓ Can I use NeoIni with a database instead of a file? <b>Yes, via INeoIniProvider</b> (click to expand)</summary>
 
 **Yes.** Implement the `INeoIniProvider` interface and pass it to the constructor. The provider is responsible for reading and writing raw content – NeoIni handles parsing, locking, and encryption.  
-A detailed guide is available in [PROVIDERS.md](https://github.com/Lonewolf239/NeoIni/blob/main/docs/PROVIDERS.md).
+A detailed guide is available in [Providers](https://github.com/Lonewolf239/NeoIni/blob/main/docs/PROVIDERS.md).
 
 </details>
 
@@ -271,7 +271,7 @@ Disabling checksums makes the file available for manual editing (comments are st
 <details>
 <summary>❓ Can I implement my own encryption algorithm? <b>Yes, via IEncryptionProvider</b> (click to expand)</summary>
 
-Yes. Implement the `IEncryptionProvider` interface and pass it to the constructor. The provider must supply a key and salt. See [ENCRYPTION-PROVIDER.md](https://github.com/Lonewolf239/NeoIni/blob/main/docs/ENCRYPTION-PROVIDER.md).
+Yes. Implement the `IEncryptionProvider` interface and pass it to the constructor. The provider must supply a key and salt. See [Encryption Provider](https://github.com/Lonewolf239/NeoIni/blob/main/docs/ENCRYPTION-PROVIDER.md).
 
 </details>
 
