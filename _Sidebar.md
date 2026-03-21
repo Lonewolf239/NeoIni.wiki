@@ -7,7 +7,7 @@
     <a href="Examples"><img src="https://img.shields.io/badge/Examples-2D2D2D?style=for-the-badge&logo=github"></a>
     <a href="FAQ"><img src="https://img.shields.io/badge/FAQ-2D2D2D?style=for-the-badge&logo=github"></a>
     <a href="Documentation-Links"><img src="https://img.shields.io/badge/Documentation-2D2D2D?style=for-the-badge&logo=github"></a>
-    <a href="Migration-Guide-2.0"><img src="https://img.shields.io/badge/Migration-2D2D2D?style=for-the-badge&logo=github"></a>
+    <a href="Migration-Guide"><img src="https://img.shields.io/badge/Migration-2D2D2D?style=for-the-badge&logo=github"></a>
     <a href="Philosophy"><img src="https://img.shields.io/badge/Philosophy-2D2D2D?style=for-the-badge&logo=github"></a>
   </div>
   <hr style="width: 90%; margin: 20px 0;">
@@ -17,7 +17,7 @@
       <a href="Примеры"><img src="https://img.shields.io/badge/Примеры-2D2D2D?style=flat-square&logo=github"></a>
       <a href="ЧаВо"><img src="https://img.shields.io/badge/ЧаВо-2D2D2D?style=flat-square&logo=github"></a>
       <a href="Ссылки-на-документацию"><img src="https://img.shields.io/badge/Документация-2D2D2D?style=flat-square&logo=github"></a>
-      <a href="Руководство-по-миграции-на-2.0"><img src="https://img.shields.io/badge/Миграция-2D2D2D?style=flat-square&logo=github"></a>
+      <a href="Руководство-по-миграции"><img src="https://img.shields.io/badge/Миграция-2D2D2D?style=flat-square&logo=github"></a>
       <a href="Философия"><img src="https://img.shields.io/badge/Философия-2D2D2D?style=flat-square&logo=github"></a>
     </div>
   </div>
