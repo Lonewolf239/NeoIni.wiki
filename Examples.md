@@ -39,7 +39,7 @@ Console.WriteLine($"Host: {host}, Port: {port}");
 using NeoIni;
 
 // Auto‑encryption (machine‑bound key)
-using NeoIniDocument doc = new("secret.ini", autoEncryption: true);
+using NeoIniDocument doc = new("secret.ini", EncryptionType.Auto);
 doc.SetValue("User", "Name", "Alice");
 Console.WriteLine(doc.GetValue("User", "Name", ""));
 
