@@ -86,6 +86,8 @@ The `bool autoEncryption` parameter has been replaced with the `EncryptionType` 
 
 </details>
 
+</details>
+
 <details>
 <summary><b>Migration Guide: from version 3.0 to 3.1</b></summary>
 
@@ -173,8 +175,6 @@ public class MyProvider : IEncryptionProvider
 ```
 
 For a complete example, see the [Encryption Provider documentation](https://github.com/Lonewolf239/NeoIni/blob/main/docs/ENCRYPTION-PROVIDER.md).
-
-</details>
 
 </details>
 
