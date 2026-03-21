@@ -1,11 +1,14 @@
 <details>
-<summary><b>Migration Guide: from version 1.x to 3.0</b></summary>
+<summary><b>Migration Guide: from version 1.x</b></summary>
 
-Version 3.0 contains several breaking changes. Follow these steps to update your code.
+Version 2.0 contains several breaking changes. Follow these steps to update your code.
 
 ## 1. Renaming the main class
 `NeoIniReader` → `NeoIniDocument`  
 Simply replace all occurrences in your code.
+
+<details>
+<summary><b>🟢 Constructor Updates in Version 3.0</b></summary>
 
 ## 2. Updating constructors with boolean encryption parameter
 The `bool autoEncryption` parameter has been replaced with the `EncryptionType` enum.
@@ -19,6 +22,8 @@ The `bool autoEncryption` parameter has been replaced with the `EncryptionType` 
 | `new NeoIniReader(path, true, options)` | `new NeoIniDocument(path, EncryptionType.Auto, options)` |
 | `new NeoIniReader(path, autoEncryption: true)` | `new NeoIniDocument(path, EncryptionType.Auto)` |
 | `new NeoIniReader(path, autoEncryption: false)` | `new NeoIniDocument(path, EncryptionType.None)` |
+
+</details>
 
 </details>
 
@@ -47,7 +52,7 @@ The generator still creates extensions for `NeoIniDocument`. Your code using `Ge
 </details>
 
 <details>
-<summary><b>Migration Guide: from version 2.0 to 3.0</b></summary>
+<summary><b>Migration Guide: from version 2.0</b></summary>
 
 Version 3.0 contains several breaking changes. Follow these steps to update your code.
 
