@@ -1,4 +1,4 @@
-<div align="center">
+<div align="center" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;">
   <div style="margin-top: 40px; padding-top: 25px; border-top: 2px solid #ccc;">
     <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
       <a href="https://www.nuget.org/packages/NeoIni#readme-body-tab"><img src="https://img.shields.io/nuget/v/NeoIni?style=for-the-badge&logo=nuget&label=NuGet"></a>
