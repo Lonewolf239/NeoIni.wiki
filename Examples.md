@@ -1,4 +1,4 @@
-# Examples
+# 📘 Examples · NeoIni
 
 Here are a few minimal console programs demonstrating key features of NeoIni. Each example is self‑contained and can be copied into a `Program.cs` file.
 
