@@ -389,11 +389,6 @@ Yes. The library is thread-safe and works in any .NET 6+ environment. For web ap
 
 ## Still have questions?
 
-<details>
-<summary>(click for details)</summary>
-
 - Check out [[Examples]] with code snippets.  
 - Review the [[Documentation Links]].  
 - [Open an issue](https://github.com/Lonewolf239/NeoIni/issues) or contact on Telegram [@an1onime](https://t.me/an1onime).
-
-</details>
