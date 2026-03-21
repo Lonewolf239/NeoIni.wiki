@@ -3,7 +3,7 @@
 Welcome! This wiki provides practical examples, frequently asked questions, and links to the full documentation. NeoIni is a secure, thread-safe INI library for .NET with AES-256 encryption, checksums, and a pluggable provider architecture.
 
 ## Quick navigation
-- [[API Reference|API]] — complete API documentation (methods, options, events).
+- [API Reference](https://github.com/Lonewolf239/NeoIni/blob/main/docs/API.md) — complete API documentation (methods, options, events).
 - [[Examples]] — see NeoIni in action with small demo programs.
 - [[FAQ]] — answers to common questions.
 - [[Glossary]] — key terms and definitions.
