@@ -2,8 +2,6 @@
   <div style="margin-bottom: 25px;">
     <h3 style="margin: 12px 0 4px;">NeoIni</h3>
   </div>
-
-  <!-- English links -->
   <div style="display: flex; flex-direction: column; gap: 12px; margin: 20px 0;">
     <a href="Home"><img src="https://img.shields.io/badge/Home-2D2D2D?style=for-the-badge&logo=github"></a>
     <a href="Examples"><img src="https://img.shields.io/badge/Examples-2D2D2D?style=for-the-badge&logo=github"></a>
@@ -14,10 +12,7 @@
     <a href="Roadmap"><img src="https://img.shields.io/badge/Roadmap-2D2D2D?style=for-the-badge&logo=github"></a>
     <a href="Philosophy"><img src="https://img.shields.io/badge/Philosophy-2D2D2D?style=for-the-badge&logo=github"></a>
   </div>
-
   <hr style="width: 90%; margin: 20px 0;">
-
-  <!-- Russian links -->
   <div style="margin: 10px 0;">
     <div style="display: flex; flex-direction: column; gap: 8px;">
       <a href="Главная"><img src="https://img.shields.io/badge/Главная-2D2D2D?style=for-the-badge&logo=github"></a>
@@ -30,10 +25,7 @@
       <a href="Философия"><img src="https://img.shields.io/badge/Философия-2D2D2D?style=for-the-badge&logo=github"></a>
     </div>
   </div>
-
   <hr style="width: 90%; margin: 20px 0;">
-
-  <!-- GitHub stats -->
   <div style="display: flex; flex-direction: column; gap: 8px;">
     <a href="https://github.com/Lonewolf239/NeoIni/stargazers"><img src="https://img.shields.io/github/stars/Lonewolf239/NeoIni?style=for-the-badge&logo=github&label=Stars"></a>
     <a href="https://github.com/Lonewolf239/NeoIni/issues"><img src="https://img.shields.io/badge/Issues-2D2D2D?style=for-the-badge&logo=github"></a>
