@@ -41,7 +41,7 @@ Update `using` directives and constructor calls.
 <summary><b>🟢 Optional steps</b></summary>
 
 ## 5. Use the new encryption abstraction
-If you used the built‑in encryption, nothing changes. For custom encryption, refer to the [[Documentation Links]].
+If you used the built‑in encryption, nothing changes. For custom encryption, refer to the [Encryption Provider](https://github.com/Lonewolf239/NeoIni/blob/main/docs/ENCRYPTION-PROVIDER.md).
 
 ## 6. Use custom hot‑reload monitors
 Hot‑reload logic is now plugged in via `IHotReloadMonitor`. The default file monitor works as before; you can pass your own monitor as the second parameter in `StartHotReload(interval, monitor)`.
