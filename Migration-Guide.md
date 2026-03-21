@@ -3,16 +3,16 @@
 <details>
 <summary><b>Migration Guide: from version 1.x</b></summary>
 
-Version 2.0 contains several breaking changes. Follow these steps to update your code.
+Version 2.0 introduces several breaking changes. Follow these steps to update your code.
 
-## 1. Renaming the main class
+## 1. Rename the main class
 `NeoIniReader` → `NeoIniDocument`  
-Simply replace all occurrences in your code.
+Simply replace all references in your code.
 
 <details>
-<summary><b>🟢 Constructor Updates in Version 3.0</b></summary>
+<summary><b>🟢 Constructor updates in version 3.0</b></summary>
 
-## 2. Updating constructors with boolean encryption parameter
+## 2. Update constructors with a boolean encryption parameter
 The `bool autoEncryption` parameter has been replaced with the `EncryptionType` enum.
 
 <details>
@@ -29,36 +29,36 @@ The `bool autoEncryption` parameter has been replaced with the `EncryptionType` 
 
 </details>
 
-## 3. Updating the options class
+## 3. Update the options class
 `NeoIniReaderOptions` → `NeoIniOptions`  
-Update `using` statements and constructor calls.
+Update `using` directives and constructor calls.
 
-## 4. Renaming reload methods
+## 4. Rename reload methods
 `ReloadFromFile()` → `Reload()`  
 `ReloadFromFileAsync()` → `ReloadAsync()`
 
 <details>
 <summary><b>🟢 Optional steps</b></summary>
 
-## 5. Using the new encryption abstraction
-If you were using built-in encryption, nothing changes. For implementing custom encryption, see [[Link to documentation]].
+## 5. Use the new encryption abstraction
+If you used the built‑in encryption, nothing changes. For custom encryption, refer to the [[Link to documentation]].
 
-## 6. Using custom hot-reload monitors
-Hot-reload logic is now plugged in via `IHotReloadMonitor`. The standard file monitor works as before; you can pass your own monitor as the second parameter to `StartHotReload(interval, monitor)`.
+## 6. Use custom hot‑reload monitors
+Hot‑reload logic is now plugged in via `IHotReloadMonitor`. The default file monitor works as before; you can pass your own monitor as the second parameter in `StartHotReload(interval, monitor)`.
 
 </details>
 
-## 7. Updating source generator references
-The generator still creates extensions for `NeoIniDocument`. Your code using `Get<T>()` and `Set<T>()` will continue to work after step 1.
+## 7. Update references to the source generator source
+The generator still creates extensions for `NeoIniDocument`. Your code that uses `Get<T>()` and `Set<T>()` will continue to work after performing step 1.
 
 </details>
 
 <details>
 <summary><b>Migration Guide: from version 2.0</b></summary>
 
-Version 3.0 contains several breaking changes. Follow these steps to update your code.
+Version 3.0 introduces several breaking changes. Follow these steps to update your code.
 
-## 1. Updating constructors with boolean encryption parameter
+## 1. Update constructors with a boolean encryption parameter
 The `bool autoEncryption` parameter has been replaced with the `EncryptionType` enum.
 
 <details>
@@ -89,4 +89,4 @@ The `bool autoEncryption` parameter has been replaced with the `EncryptionType` 
 </details>
 
 ### Need help?
-Check the [[FAQ]] or open an issue on GitHub.
+Refer to the [[FAQ]] or open an issue on GitHub.
