@@ -2,12 +2,8 @@
 
 Here are a few minimal console programs demonstrating key features of NeoIni. Each example is self‑contained and can be copied into a `Program.cs` file.
 
----
-
-## 1. Basic read/write
-
 <details>
-  <summary>⚙️ Code: NeoIni example</summary>
+  <summary><strong>1. Basic read/write</strong></summary>
 
 ```csharp
 using NeoIni;
@@ -28,12 +24,8 @@ Console.WriteLine($"Host: {host}, Port: {port}");
 
 </details>
 
----
-
-## 2. Using encryption
-
 <details>
-  <summary>⚙️ Code: NeoIni example</summary>
+  <summary><strong>2. Using encryption</strong></summary>
 
 ```csharp
 using NeoIni;
@@ -50,12 +42,8 @@ Console.WriteLine(doc2.GetValue("User", "Name", ""));
 
 </details>
 
----
-
-## 3. Hot reload
-
 <details>
-  <summary>⚙️ Code: NeoIni example</summary>
+  <summary><strong>3. Hot reload</strong></summary>
 
 ```csharp
 using NeoIni;
@@ -76,12 +64,8 @@ Now edit `config.ini` externally – changes will be picked up automatically.
 
 </details>
 
----
-
-## 4. Object mapping with source generator
-
 <details>
-  <summary>⚙️ Code: NeoIni example</summary>
+  <summary><strong>4. Object mapping with source generator</strong></summary>
 
 Create a model class and annotate it:
 
@@ -116,12 +100,8 @@ No reflection – the source generator creates strongly‑typed code at compile 
 
 </details>
 
----
-
-## 5. Human‑editable mode
-
 <details>
-  <summary>⚙️ Code: NeoIni example</summary>
+  <summary><strong>5. Human‑editable mode</strong></summary>
 
 Preserve comments and formatting:
 
@@ -135,6 +115,4 @@ doc.SetValue("Section", "Key", "Value");
 
 </details>
 
----
-
-For complete API details, see [[Documentation Links]].
+### For complete API details, see [[Documentation Links]].
