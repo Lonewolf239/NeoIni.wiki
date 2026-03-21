@@ -7,6 +7,7 @@ Welcome! This wiki provides practical examples, frequently asked questions, and 
 - [[FAQ]] — answers to common questions.
 - [[Documentation Links]] — direct links to all detailed guides (API, mapping, hot reload, etc.).
 - [[Migration Guide]] — how to upgrade to version 3.0.
+- [[Changelog]] — version history and release notes.
 - [[Philosophy]] — the "Black Box" design principle explained.
 
 ## Still have questions?
