@@ -1,4 +1,4 @@
-# Documentation Links
+# 🔗 Documentation Links · NeoIni
 
 All detailed documentation is maintained as Markdown files in the [repository](https://github.com/Lonewolf239/NeoIni/tree/main/docs). Below are direct links for quick access.
 
