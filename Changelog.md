@@ -1,3 +1,5 @@
+# 📜 Changelog · NeoIni
+
 <details>
 <summary><strong>3.0</strong> — March 21, 2026</summary>
 
