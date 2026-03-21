@@ -39,7 +39,7 @@ Long-term development plan. NeoIni evolves from a single-file INI reader to a un
 
 | Version | Status | Description |
 |---------|--------|-------------|
-| 2.0 | ✅ | Renamed `NeoIniReader` → `NeoIniDocument`. Introduced `IEncryptionProvider` interface for pluggable encryption algorithms (AES, custom implementations). |
+| 2.0 | ✅ | Renamed `NeoIniReader` → `NeoIniDocument`. Introduced `IEncryptionProvider` interface for pluggable encryption algorithms (see [[Migration Guide]]). |
 
 </details>
 
