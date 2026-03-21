@@ -88,5 +88,5 @@ The `bool autoEncryption` parameter has been replaced with the `EncryptionType` 
 
 </details>
 
-## Need help?
+### Need help?
 Check the [[FAQ]] or open an issue on GitHub.
