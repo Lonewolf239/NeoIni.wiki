@@ -86,6 +86,96 @@ The `bool autoEncryption` parameter has been replaced with the `EncryptionType` 
 
 </details>
 
+<details>
+<summary><b>Migration Guide: from version 3.0 to 3.1</b></summary>
+
+Version 3.1 introduces a **breaking change** in the `IEncryptionProvider` interface.
+
+## What changed
+
+In version 3.0, `IEncryptionProvider` only defined methods for key derivation:
+- `EncryptionParameters GetEncryptionParameters(...)`
+- `string GetEncryptionPassword(...)`
+
+In version 3.1, the interface has been extended with **encryption and decryption methods**:
+- `void Encrypt(MemoryStream memoryStream, byte[] key, byte[] salt, byte[] plaintextBytes)`
+- `Task EncryptAsync(MemoryStream memoryStream, byte[] key, byte[] salt, byte[] plaintextBytes, CancellationToken ct)`
+- `byte[] Decrypt(byte[] key, byte[] iv, byte[] encryptedBytes)`
+- `Task<byte[]> DecryptAsync(byte[] key, byte[] iv, byte[] encryptedBytes, CancellationToken ct)`
+
+These methods are now called by `NeoIniFileProvider` to perform actual encryption/decryption.
+
+## Why this change
+
+- **Better separation of concerns**: The file provider no longer contains encryption logic; it delegates to the provider.
+- **Full control for custom providers**: You can now replace not only key derivation but the entire encryption algorithm.
+- **Future‑proofing**: The new interface supports asynchronous operations and cancellation tokens.
+
+## How to migrate custom encryption providers
+
+If you have implemented `IEncryptionProvider` in your code, you must add the new methods.
+
+### Step 1: Add the missing methods
+
+Implement encryption and decryption according to your algorithm. The built‑in AES provider writes the data in the following order to the stream:
+
+1. **IV** (16 bytes)
+2. **Salt** (16 bytes)
+3. **Encrypted payload**
+
+Your implementation must follow the same order for compatibility with the built‑in file provider (if you plan to exchange files with it). If you are only using your own provider, you may define your own format, but you must be consistent between `Encrypt` and `Decrypt`.
+
+### Step 2: Update constructor calls (no change needed)
+
+The constructors that accept an `IEncryptionProvider` remain the same:
+```csharp
+new NeoIniDocument(path, myEncryptionProvider);
+```
+
+### Example of a minimal migration
+
+Before (3.0):
+```csharp
+public class MyProvider : IEncryptionProvider
+{
+    public EncryptionParameters GetEncryptionParameters(...) { ... }
+    public string GetEncryptionPassword(byte[]? salt) { ... }
+}
+```
+
+After (3.1):
+```csharp
+public class MyProvider : IEncryptionProvider
+{
+    public EncryptionParameters GetEncryptionParameters(...) { ... }
+    public string GetEncryptionPassword(byte[]? salt) { ... }
+
+    public void Encrypt(MemoryStream ms, byte[] key, byte[] salt, byte[] plaintextBytes)
+    {
+        // encrypt and write IV + salt + encrypted data to ms
+    }
+
+    public Task EncryptAsync(MemoryStream ms, byte[] key, byte[] salt, byte[] plaintextBytes, CancellationToken ct)
+    {
+        // async version
+    }
+
+    public byte[] Decrypt(byte[] key, byte[] iv, byte[] encryptedBytes)
+    {
+        // decrypt
+    }
+
+    public Task<byte[]> DecryptAsync(byte[] key, byte[] iv, byte[] encryptedBytes, CancellationToken ct)
+    {
+        // async version
+    }
+}
+```
+
+For a complete example, see the [Encryption Provider documentation](https://github.com/Lonewolf239/NeoIni/blob/main/docs/ENCRYPTION-PROVIDER.md).
+
+</details>
+
 </details>
 
 ### Need help?
