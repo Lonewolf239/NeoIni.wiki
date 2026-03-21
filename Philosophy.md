@@ -1,4 +1,4 @@
-# Black Box Philosophy
+# 🧠 Philosophy · NeoIni
 
 NeoIni is designed as a **black box**: you interact only with the public API of `NeoIniDocument`, never with the internal data structures or file format details.
 
