@@ -1,11 +1,12 @@
 # ❓ FAQ · NeoIni
 
-## General Questions
+<details>
+<summary><strong>General Questions</strong></summary>
 
 ### Is NeoIni thread-safe?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 **Yes** All public methods of `NeoIniDocument` are protected by an internal `AsyncReaderWriterLock`.  
 - Multiple readers can work simultaneously (e.g., `GetValue`, `SectionExists`).  
@@ -19,7 +20,7 @@ This ensures safe use from multiple threads without additional synchronization i
 ### Which .NET versions are supported?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 NeoIni 2.0 targets **.NET 6, 7, 8, 9, and 10**. It does **not** support .NET Framework or .NET Standard 2.0.
 
@@ -28,7 +29,7 @@ NeoIni 2.0 targets **.NET 6, 7, 8, 9, and 10**. It does **not** support .NET Fra
 ### How do I transfer encrypted files between computers?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 - **Auto-encryption (machine-bound):** the key is generated based on the current user and machine. To transfer such a file, call `GetEncryptionPassword()` on the source computer **before** moving the file, then use the resulting password in the constructor on the target computer:  
 ```csharp
@@ -45,7 +46,7 @@ var doc2 = new NeoIniDocument("file.ini", pwd);
 ### Does NeoIni preserve comments and formatting?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 In **standard mode**, NeoIni owns the file and removes all non-content (comments, blank lines, extra whitespace). This ensures data integrity and enables features like checksum validation.  
 If you need to preserve comments and formatting, use **Human Mode** (see [Human Mode](https://github.com/Lonewolf239/NeoIni/blob/main/docs/HUMAN-MODE.md)). In this mode, comments are preserved, but checksums and encryption are disabled.
@@ -55,7 +56,7 @@ If you need to preserve comments and formatting, use **Human Mode** (see [Human 
 ### Can I use NeoIni with a database instead of a file?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 **Yes.** Implement the `INeoIniProvider` interface and pass it to the constructor. The provider is responsible for reading and writing raw content – NeoIni handles parsing, locking, and encryption.  
 A detailed guide is available in [PROVIDERS.md](https://github.com/Lonewolf239/NeoIni/blob/main/docs/PROVIDERS.md).
@@ -65,7 +66,7 @@ A detailed guide is available in [PROVIDERS.md](https://github.com/Lonewolf239/N
 ### What is the "black box" philosophy?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 NeoIni follows a strict "black box" philosophy: you interact only with the public `NeoIniDocument` API, never touching internal data structures or file format details.  
 - You call methods, the library manages locking, encryption, integrity checking, and serialization.  
@@ -75,12 +76,15 @@ This approach simplifies your code and decouples it from storage details.
 
 </details>
 
-## Usage
+</details>
+
+<details>
+<summary><strong>Usage</strong></summary>
 
 ### Does `GetValue<T>` add missing keys?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 Only if `UseAutoAdd` is set to `true` (the default). When a key or section is missing, `GetValue<T>` will create them and write `defaultValue` to the file.  
 For side-effect-free reading, use `TryGetValue<T>` – it never modifies the file.
@@ -90,7 +94,7 @@ For side-effect-free reading, use `TryGetValue<T>` – it never modifies the fil
 ### How do I read a value without side effects?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 Use `TryGetValue<T>`:
 ```csharp
@@ -106,7 +110,7 @@ This method never writes to the file, regardless of `UseAutoAdd` or `UseAutoSave
 ### What is the difference between `GetValue` and `TryGetValue`?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 - `GetValue<T>`: returns the default value if the key is missing. If `UseAutoAdd` is enabled, it **writes** that default value to the file.  
 - `TryGetValue<T>`: returns `false` if the key is missing, and never modifies the file.
@@ -116,7 +120,7 @@ This method never writes to the file, regardless of `UseAutoAdd` or `UseAutoSave
 ### How does auto-save work?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 Auto-save is controlled by `UseAutoSave` and `AutoSaveInterval`:  
 - `UseAutoSave = true` (default): every modifying operation (e.g., `SetValue`, `AddKey`) triggers a save.  
@@ -130,7 +134,7 @@ You can also manually call `SaveFile()` / `SaveFileAsync()`.
 ### What is shielding and when should I use it?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 Shielding (enabled via `UseShielding = true`) wraps values in double quotes when writing to the INI file. This allows values containing semicolons or equal signs to be read correctly without being interpreted as delimiters.  
 - Enabled by default? **No** – it must be explicitly enabled in `NeoIniOptions`.  
@@ -149,7 +153,7 @@ doc.SetValue("Section", "Key", "value ; not comment");
 ### How do I use the source generator for object mapping?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 Annotate a plain class with `[NeoIniKey]` attributes. The generator will automatically create `Get<T>()` and `Set<T>()` extension methods for `NeoIniDocument`.  
 Requirements:  
@@ -182,7 +186,7 @@ doc.SaveFile();
 ### What is Human Mode and when should I use it?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 Human Mode allows a user to manually edit the INI file while preserving comments, blank lines, and formatting. It is enabled via static factory methods `CreateHumanMode`.  
 **Important limitations:**  
@@ -194,12 +198,15 @@ Use this mode only for configuration files intended for human editing (e.g., use
 
 </details>
 
-## Troubleshooting
+</details>
+
+<details>
+<summary><strong>Troubleshooting</strong></summary>
 
 ### I get a `MissingEncryptionKeyException` when opening an encrypted file.
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 The file was encrypted with a password, but you did not provide it.  
 - If you used auto-encryption (no password in constructor), the file is bound to the computer/user. Transfer it using the password obtained via `GetEncryptionPassword()`.  
@@ -211,7 +218,7 @@ The file was encrypted with a password, but you did not provide it.
 ### Hot reload is not working.
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 Check the following:  
 - The polling interval must be **≥ 1000 ms**.  
@@ -225,7 +232,7 @@ Check the following:
 ### The source generator is not working.
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 - The model must be in the same project that references the NeoIni NuGet package.  
 - Ensure you are using the latest version of the package.  
@@ -237,7 +244,7 @@ Check the following:
 ### Why are my values not saved when the application exits?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 By default, `SaveOnDispose = true` ensures that the latest changes are saved when the `NeoIniDocument` is disposed.  
 If you disabled this option (`SaveOnDispose = false`), you must manually call `SaveFile()` before disposal, otherwise data may be lost.
@@ -247,7 +254,7 @@ If you disabled this option (`SaveOnDispose = false`), you must manually call `S
 ### How do I delete the configuration file?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 Use `DeleteFile()` to delete the file (and any temporary files). If you also want to clear in-memory data, call `DeleteFileWithData()`.
 
@@ -256,7 +263,7 @@ Use `DeleteFile()` to delete the file (and any temporary files). If you also wan
 ### What happens if a backup exists?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 When `UseAutoBackup = true` (the default for the file provider), the original file is saved with a `.backup` extension before each save. If any error occurs during reading, NeoIni automatically attempts to restore data from the backup.  
 You can manually delete the backup using the `DeleteBackup()` method.
@@ -266,7 +273,7 @@ You can manually delete the backup using the `DeleteBackup()` method.
 ### How do I handle errors globally?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 Subscribe to the `Error` event:
 ```csharp
@@ -279,7 +286,7 @@ This event is raised on parsing, I/O, cryptographic failures, etc. It is also fo
 ### Does `Reload()` overwrite unsaved changes?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 Yes. `Reload()` discards all in-memory changes and reads the current content from the source. To avoid losing work, save changes before reloading.
 
@@ -288,7 +295,7 @@ Yes. `Reload()` discards all in-memory changes and reads the current content fro
 ### How do I disable checksum validation?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 Set `UseChecksum = false` in the options when creating the document, or change the property after creation:
 ```csharp
@@ -300,12 +307,15 @@ Disabling checksums makes the file available for manual editing (comments are st
 
 </details>
 
-## Advanced Questions
+</details>
+
+<details>
+<summary><strong>Advanced Questions</strong></summary>
 
 ### Can I implement my own encryption algorithm?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 Yes. Implement the `IEncryptionProvider` interface and pass it to the constructor. The provider must supply a key and salt. See [ENCRYPTION-PROVIDER.md](https://github.com/Lonewolf239/NeoIni/blob/main/docs/ENCRYPTION-PROVIDER.md).
 
@@ -314,7 +324,7 @@ Yes. Implement the `IEncryptionProvider` interface and pass it to the constructo
 ### How do I create a custom hot reload monitor?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 Implement the `IHotReloadMonitor` interface. The default `HotReloadMonitor` polls the provider's `GetStateChecksum()` at a specified interval. Your custom monitor could use file system watchers, database triggers, etc.
 
@@ -323,7 +333,7 @@ Implement the `IHotReloadMonitor` interface. The default `HotReloadMonitor` poll
 ### What happens when `Dispose` is called?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 `Dispose` (and `DisposeAsync`) performs:  
 1. Stops hot reload if active.  
@@ -338,7 +348,7 @@ After disposal, any method call throws an `ObjectDisposedException`.
 ### Are async methods fully supported?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 Yes. All long-running operations (save, load, hot reload, async read/write) have `Async` variants that support `CancellationToken`. The internal lock also provides async methods.
 
@@ -347,7 +357,7 @@ Yes. All long-running operations (save, load, hot reload, async read/write) have
 ### How do I ensure values are within a specified range?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 Use the `Clamped` methods: `GetValueClamped` and `SetValueClamped` (or `AddKeyClamped`). They automatically ensure the value stays within `min..max`. If the value is out of bounds, it is clamped to the nearest boundary.
 
@@ -356,7 +366,7 @@ Use the `Clamped` methods: `GetValueClamped` and `SetValueClamped` (or `AddKeyCl
 ### What are the restrictions on section and key names?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 - Empty strings are allowed only if `AllowEmptyValues = true`.  
 - Characters `;`, `=`, `"` are forbidden (except when shielding is enabled for values).  
@@ -369,7 +379,7 @@ The library imposes no length restrictions, but for readability, names should no
 ### How are `null` values handled?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 - `null` is treated as an empty string.  
 - If `AllowEmptyValues` is `false`, passing `null` or an empty string to a key or value throws `EmptyValueNotAllowedException`.  
@@ -381,14 +391,19 @@ Use `string?` with `GetValue<string>` – if the key exists and contains text, t
 ### Can I use NeoIni in a Blazor or ASP.NET Core application?
 
 <details>
-<summary>(click for details)</summary>
+<summary>📖 Show answer</summary>
 
 Yes. The library is thread-safe and works in any .NET 6+ environment. For web applications, consider using `NeoIniOptions.ReadOnly` for shared configuration files or managing one instance per user.
 
 </details>
 
-## Still have questions?
+</details>
+
+<details>
+<summary><strong>Still have questions?</strong></summary>
 
 - Check out [[Examples]] with code snippets.  
 - Review the [[Documentation Links]].  
 - [Open an issue](https://github.com/Lonewolf239/NeoIni/issues) or contact on Telegram [@an1onime](https://t.me/an1onime).
+
+</details>
