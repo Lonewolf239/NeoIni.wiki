@@ -67,7 +67,7 @@ Long-term development plan. NeoIni evolves from a single-file INI reader to a un
 
 ---
 
-## Related Pages
+### Related Pages
 
 - [[Philosophy]] — design principles
 - [[Migration Guide]] — how to upgrade to 3.0
