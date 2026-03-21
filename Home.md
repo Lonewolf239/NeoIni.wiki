@@ -6,7 +6,7 @@ Welcome! This wiki provides practical examples, frequently asked questions, and 
 - [[Examples]] — see NeoIni in action with small demo programs.
 - [[FAQ]] — answers to common questions.
 - [[Documentation Links]] — direct links to all detailed guides (API, mapping, hot reload, etc.).
-- [[Migration Guide 3.0]] — how to upgrade to version 3.0.
+- [[Migration Guide]] — how to upgrade to version 3.0.
 - [[Philosophy]] — the "Black Box" design principle explained.
 
 ## Still have questions?
