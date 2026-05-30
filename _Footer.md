@@ -6,7 +6,7 @@
       <a href="https://github.com/Lonewolf239/NeoIni/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-2D2D2D?style=for-the-badge&logo=gnu&logoColor=FFFFFF"></a>
     </div>
     <div style="margin-top: 15px;">
-      <span style="font-size: 0.9em; color: #586069;">© 2026 <a href="https://github.com/Lonewolf239">Lonewolf239</a> • v3.4.1</span>
+      <span style="font-size: 0.9em; color: #586069;">© 2026 <a href="https://github.com/Lonewolf239">Lonewolf239</a> • v3.4.3</span>
     </div>
   </div>
 </div>
