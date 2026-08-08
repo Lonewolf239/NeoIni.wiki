@@ -16,6 +16,8 @@ string host = doc.GetValue("Database", "Host", "127.0.0.1");
 
 **Current version: 3.5.0** — see [[Changelog]] for what's new, or [[Roadmap]] for what's planned next.
 
+> 💼 NeoIni is licensed under **GPLv3**. Need it in a closed-source product? A [commercial license](https://github.com/Lonewolf239/NeoIni/blob/main/docs/README.md#commercial-license) is available.
+
 ## Quick navigation
 - [API Reference](https://github.com/Lonewolf239/NeoIni/blob/main/docs/API.md) — complete API documentation (methods, options, events).
 - [[Examples]] — thirteen self-contained demos, from a basic read/write to custom providers, custom encryption, and dependency injection.
