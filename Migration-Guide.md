@@ -181,5 +181,61 @@ For a complete example, see the [Encryption Provider documentation](https://gith
 
 </details>
 
+<details>
+<summary><b>Migration Guide: behavior change in 3.4.1+ (AddKey / RenameKey / RenameSection)</b></summary>
+
+This is not a compile-time breaking change — method signatures are unchanged — but it **is** a runtime behavior change worth checking your code against if you're upgrading from 3.4.0 or earlier.
+
+<details>
+<summary><b>📌 What changed</b></summary>
+
+| Method | Before 3.4.1 | 3.4.1 – 3.4.3 | 3.4.4+ |
+|--------|---------------|---------------|--------|
+| `AddKey` / `AddKeyAsync` | Silently ignored if the key already existed | Throws `InvalidOperationException`, unless an `Error` handler was attached (then it was only reported through `Error`) | Always throws `InvalidOperationException`, and also notifies `Error` if attached |
+| `RenameKey` / `RenameKeyAsync` | Silently overwrote the target key if it already existed | Same conditional-throw behavior as above | Always throws |
+| `RenameSection` / `RenameSectionAsync` | Silently ignored if the target section already existed | Same conditional-throw behavior as above | Always throws |
+
+In short: 3.4.1 made these three methods start throwing on conflicts instead of silently doing the wrong thing, and 3.4.4 made that throw unconditional — an `Error` subscriber no longer suppresses it.
+
+</details>
+
+<details>
+<summary><b>🔧 How to migrate</b></summary>
+
+If your code relied on the pre-3.4.1 silent behavior:
+
+```csharp
+// Before: relied on AddKey silently doing nothing for an existing key
+doc.AddKey("Section", "Key", "value");
+
+// After: check first, or use SetValue if you actually wanted an upsert
+if (!doc.KeyExists("Section", "Key"))
+    doc.AddKey("Section", "Key", "value");
+```
+
+If your code (written for 3.4.1–3.4.3) relied on an `Error` handler swallowing these specific exceptions:
+
+```csharp
+// This no longer suppresses the exception as of 3.4.4 — AddKey still throws.
+doc.Error += (_, e) => LogAndIgnore(e.Exception);
+doc.AddKey("Section", "Key", "value");
+
+// Wrap the call explicitly instead:
+try
+{
+    doc.AddKey("Section", "Key", "value");
+}
+catch (InvalidOperationException)
+{
+    // handle the conflict here
+}
+```
+
+See [[Examples]] (example 10) for the full pattern, and [[FAQ]] for why this is intentional.
+
+</details>
+
+</details>
+
 ### Need help?
 Refer to the [[FAQ]] or open an issue on GitHub.

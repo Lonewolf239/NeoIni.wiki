@@ -10,6 +10,7 @@ All public methods of `NeoIniDocument` are protected by an internal `AsyncReader
 - Multiple readers can work simultaneously (e.g., `GetValue`, `SectionExists`).  
 - Write operations are performed exclusively (e.g., `SetValue`, `AddSection`).  
 - Async methods use the same lock with `await` support.  
+- As of 3.4.4, the physical file write itself is also serialized (see [Concurrency & Reliability](#concurrency--reliability) below), so automatic saves, manual `SaveFile()` calls, and `Dispose()` no longer race on the same temp file.
 
 This ensures safe use from multiple threads without additional synchronization in your code.
 
@@ -23,7 +24,7 @@ NeoIni targets **.NET 5, 6, 7, 8, 9, 10** and **.NET Standard 2.0**. This enable
 </details>
 
 <details>
-<summary>❓ How do I transfer encrypted files between computers? <b>Use GetEncryptionPassword() or custom password</b> (click to expand)</summary>
+<summary>❓ How do I transfer encrypted files between computers? <b>Use GetEncryptionPassword() or a custom password</b> (click to expand)</summary>
 
 - **Auto-encryption (machine-bound):** the key is generated based on the current user and machine. To transfer such a file, call `GetEncryptionPassword()` on the source computer **before** moving the file, then use the resulting password in the constructor on the target computer:  
 ```csharp
@@ -33,7 +34,7 @@ var doc2 = new NeoIniDocument("file.ini", pwd);
 ```
 - **Custom password:** the password is not stored, so you must remember it. If you used a custom password, simply provide the same string.
 
-> **Note:** `GetEncryptionPassword()` returns a descriptive message when using custom encryption – the actual password is never disclosed for security reasons.
+> **Note:** `GetEncryptionPassword()` throws `InvalidOperationException` for `EncryptionType.None` and `EncryptionType.Custom` — it only ever returns a real password for `EncryptionType.Auto`, since a custom password is deliberately never persisted.
 
 </details>
 
@@ -49,7 +50,7 @@ If you need to preserve comments and formatting, use **Human Mode** (see [Human 
 <summary>❓ Can I use NeoIni with a database instead of a file? <b>Yes, via INeoIniProvider</b> (click to expand)</summary>
 
 **Yes.** Implement the `INeoIniProvider` interface and pass it to the constructor. The provider is responsible for reading and writing raw content – NeoIni handles parsing, locking, and encryption.  
-A detailed guide is available in [Providers](https://github.com/Lonewolf239/NeoIni/blob/main/docs/PROVIDERS.md).
+A detailed guide is available in [Providers](https://github.com/Lonewolf239/NeoIni/blob/main/docs/PROVIDERS.md) and [[Examples]] (example 7).
 
 </details>
 
@@ -60,7 +61,14 @@ NeoIni follows a strict "black box" philosophy: you interact only with the publi
 - You call methods, the library manages locking, encryption, integrity checking, and serialization.  
 - In standard mode, the INI file contains only data – comments are intentionally removed to guarantee consistency.  
 
-This approach simplifies your code and decouples it from storage details.
+This approach simplifies your code and decouples it from storage details. See [[Philosophy]] for the full rationale.
+
+</details>
+
+<details>
+<summary>❓ Are <code>DateTime</code> values stored in a specific timezone? <b>Yes, always UTC ISO 8601</b> (click to expand)</summary>
+
+`DateTime` and `DateTimeOffset` values are always serialized as UTC in `yyyy-MM-ddTHH:mm:ss.fffZ` format, regardless of the local system timezone or `DateTime.Kind`. This guarantees the same file round-trips identically on machines in different timezones. When reading, NeoIni first tries the exact ISO format, then falls back to a culture-invariant `DateTime.Parse` for hand-written or legacy values.
 
 </details>
 
@@ -107,7 +115,7 @@ Auto-save is controlled by `UseAutoSave` and `AutoSaveInterval`:
 - `AutoSaveInterval = n` (n > 0): save occurs only after every `n` changes.  
 - `AutoSaveInterval = 0`: save after every change.  
 
-You can also manually call `SaveFile()` / `SaveFileAsync()`.
+You can also manually call `SaveFile()` / `SaveFileAsync()`. See also: [is it safe to call SaveFile() from multiple threads?](#concurrency--reliability)
 
 </details>
 
@@ -116,7 +124,7 @@ You can also manually call `SaveFile()` / `SaveFileAsync()`.
 
 Shielding (enabled via `UseShielding = true`) wraps values in double quotes when writing to the INI file. This allows values containing semicolons or equal signs to be read correctly without being interpreted as delimiters.  
 - Enabled by default? **No** – it must be explicitly enabled in `NeoIniOptions`.  
-- Shielding is **incompatible** with Human Mode (throws `ModeConflictException`).  
+- Shielding is **incompatible** with Human Mode: setting `UseShielding = true` throws `ModeConflictException`, whether you set it directly on an existing document, or pass it via `NeoIniOptions` into `CreateHumanMode`/`CreateHumanModeAsync`.  
 - When reading, shielded values are automatically unquoted.
 
 Example:
@@ -157,18 +165,68 @@ doc.Set(s);
 doc.SaveFile();
 ```
 
+See [[Examples]] (example 4) for a runnable version.
+
 </details>
 
 <details>
 <summary>❓ What is Human Mode and when should I use it? <b>Preserves formatting but disables checksums/encryption</b> (click to expand)</summary>
 
-Human Mode allows a user to manually edit the INI file while preserving comments, blank lines, and formatting. It is enabled via static factory methods `CreateHumanMode`.  
+Human Mode allows a user to manually edit the INI file while preserving comments, blank lines, and formatting. It is enabled via the static factory methods `CreateHumanMode`/`CreateHumanModeAsync`.  
 **Important limitations:**  
 - Checksums are disabled (`UseChecksum = false`).  
 - Encryption is disabled.  
+- Shielding is disabled (see the shielding question above).  
 - No data integrity guarantees – file corruption may go undetected.  
 
 Use this mode only for configuration files intended for human editing (e.g., user settings). For programmatically managed files, standard mode is preferred.
+
+</details>
+
+<details>
+<summary>❓ What's the fastest way to write many keys at once? <b>SetValues / SetValuesAsync</b> (click to expand)</summary>
+
+Use `SetValues`/`SetValuesAsync` with an array of `NeoIniValue` instead of calling `SetValue` in a loop. With the default options, a loop of `SetValue` calls triggers one auto-save per call, while `SetValues` writes everything first and auto-saves once at the end. See [[Examples]] (example 6).
+
+</details>
+
+</details>
+
+<details id="concurrency--reliability">
+<summary><strong>Concurrency &amp; Reliability</strong></summary>
+
+<details>
+<summary>❓ Is it safe to call <code>SaveFile()</code> from multiple threads at the same time? <b>Yes, since 3.4.4</b> (click to expand)</summary>
+
+Yes. Automatic saves, manual `SaveFile()`/`SaveFileAsync()` calls, and `Dispose()`/`DisposeAsync()` all go through the same internal write gate, so the physical file write is serialized regardless of which of those triggered it. Before 3.4.4, only the in-memory `Data` dictionary was protected by the reader-writer lock — the actual disk write could race if, for example, auto-save and a manual `SaveFile()` call landed at the same time.
+
+</details>
+
+<details>
+<summary>❓ Can two <code>NeoIniDocument</code> instances safely point at the same file? <b>Not automatically — coordinate them yourself</b> (click to expand)</summary>
+
+Each `NeoIniDocument` instance owns its own lock and its own in-memory copy of the data. Two separate instances opened on the same path do **not** know about each other: each will happily read, mutate, and save independently, and the last one to save wins — the same way two unrelated processes editing the same file would behave. If you need multiple parts of your app to share one file, share a single `NeoIniDocument` instance (e.g., register it as a singleton, see [[Examples]] #13) rather than creating several instances for the same path.
+
+</details>
+
+<details>
+<summary>❓ What happens if the automatic save on <code>Dispose</code> fails? <b>Traced and reported via Error, never thrown</b> (click to expand)</summary>
+
+`Dispose()`/`DisposeAsync()` never throw, by design — the underlying exception (e.g., a permissions error) is always sent to `System.Diagnostics.Trace`, and additionally forwarded to the `Error` event if you have a handler attached. If you need to be certain the final save succeeded, call `SaveFile()`/`SaveFileAsync()` explicitly before disposal instead of relying solely on `SaveOnDispose`.
+
+</details>
+
+<details>
+<summary>❓ Why does <code>AddKey</code> throw even though I subscribed to <code>Error</code>? <b>By design — Error is a notification, not a substitute for the exception</b> (click to expand)</summary>
+
+`AddKey`, `RenameKey`, and `RenameSection` (and their async versions) always throw `InvalidOperationException` when the target key/section already exists (or, for renames, when the new name is already taken) — subscribing to `Error` gets you an additional notification on the way out, it does not swallow the exception. This is different from generic provider-level failures (I/O, encryption, parsing), which only throw when nothing is subscribed to `Error` — see [[Examples]] #10 for the pattern this implies for your `try`/`catch` blocks.
+
+</details>
+
+<details>
+<summary>❓ My custom provider doesn't support hot reload — should <code>GetStateChecksum()</code> return <code>null</code>? <b>No — return an empty array</b> (click to expand)</summary>
+
+`INeoIniProvider.GetStateChecksum()` returns a non-nullable `byte[]`. If your storage backend has no meaningful way to detect external changes, return `Array.Empty<byte>()`. Returning the same empty array on every call means the hot-reload monitor will simply never see a difference and never fire `ChangeDetected` — effectively disabling hot reload for that provider without breaking its contract.
 
 </details>
 
@@ -194,7 +252,7 @@ Check the following:
 - The polling interval must be **≥ 1000 ms**.  
 - The monitor automatically pauses during save operations – this is normal.  
 - Ensure the file is actually being changed (e.g., by another process) and changes are saved.  
-- If using a custom `INeoIniProvider`, ensure `GetStateChecksum()` returns a value that changes when the source changes.  
+- If using a custom `INeoIniProvider`, ensure `GetStateChecksum()` returns a value that changes when the source changes (and never returns `null`).  
 - Verify that the `ChangeDetected` event is subscribed to (the document subscribes automatically when `StartHotReload` is called).
 
 </details>
@@ -212,8 +270,14 @@ Check the following:
 <details>
 <summary>❓ Why are my values not saved when the application exits? <b>Ensure SaveOnDispose is true or call SaveFile()</b> (click to expand)</summary>
 
-By default, `SaveOnDispose = true` ensures that the latest changes are saved when the `NeoIniDocument` is disposed.  
-If you disabled this option (`SaveOnDispose = false`), you must manually call `SaveFile()` before disposal, otherwise data may be lost.
+By default, `SaveOnDispose = true` ensures that the latest changes are saved when the `NeoIniDocument` is disposed — but only if `Dispose()`/`DisposeAsync()` actually runs. A process kill, an unhandled crash, or simply forgetting to dispose the instance (e.g., a singleton with no shutdown hook) will skip it entirely, since `NeoIniDocument` has no finalizer to fall back on. If you disabled `SaveOnDispose`, or need a hard guarantee, call `SaveFile()`/`SaveFileAsync()` explicitly.
+
+</details>
+
+<details>
+<summary>❓ Deleting the file throws `UnsupportedProviderOperationException`. <b>You're on a non-file provider</b> (click to expand)</summary>
+
+`DeleteFile()`, `DeleteFileWithData()`, `DeleteBackup()`, `UseAutoBackup`, and `GetEncryptionPassword()` are only meaningful for the built-in `NeoIniFileProvider`. If you constructed the document with a custom `INeoIniProvider` (database, in-memory, remote), these calls throw `UnsupportedProviderOperationException` — implement the equivalent behavior in your provider directly instead.
 
 </details>
 
@@ -227,7 +291,7 @@ Use `DeleteFile()` to delete the file (and any temporary files). If you also wan
 <details>
 <summary>❓ What happens if a backup exists? <b>Backup used for recovery</b> (click to expand)</summary>
 
-When `UseAutoBackup = true` (the default for the file provider), the original file is saved with a `.backup` extension before each save. If any error occurs during reading, NeoIni automatically attempts to restore data from the backup.  
+When `UseAutoBackup = true` (the default for the file provider), the original file is saved with a `.backup` extension before each save. If any error occurs during reading — including a checksum mismatch — NeoIni automatically attempts to restore data from the backup.  
 You can manually delete the backup using the `DeleteBackup()` method.
 
 </details>
@@ -239,7 +303,7 @@ Subscribe to the `Error` event:
 ```csharp
 doc.Error += (sender, e) => Console.WriteLine($"Error: {e.Exception.Message}");
 ```
-This event is raised on parsing, I/O, cryptographic failures, etc. It is also forwarded from the underlying provider.
+This event is raised on parsing, I/O, cryptographic failures, etc. It is also forwarded from the underlying provider. Note that `AddKey`/`RenameKey`/`RenameSection` conflicts also notify `Error` but always throw regardless — see [Concurrency & Reliability](#concurrency--reliability) above.
 
 </details>
 
@@ -271,7 +335,7 @@ Disabling checksums makes the file available for manual editing (comments are st
 <details>
 <summary>❓ Can I implement my own encryption algorithm? <b>Yes, via IEncryptionProvider</b> (click to expand)</summary>
 
-Yes. Implement the `IEncryptionProvider` interface and pass it to the constructor. The provider must supply a key and salt. See [Encryption Provider](https://github.com/Lonewolf239/NeoIni/blob/main/docs/ENCRYPTION-PROVIDER.md).
+Yes. Implement the `IEncryptionProvider` interface and pass it to the constructor. The provider must supply a key and salt, plus encrypt/decrypt methods. See [Encryption Provider](https://github.com/Lonewolf239/NeoIni/blob/main/docs/ENCRYPTION-PROVIDER.md) and [[Examples]] (example 8).
 
 </details>
 
@@ -287,18 +351,18 @@ Implement the `IHotReloadMonitor` interface. The default `HotReloadMonitor` poll
 
 `Dispose` (and `DisposeAsync`) performs:  
 1. Stops hot reload if active.  
-2. Retrieves current content and saves it (if `SaveOnDispose` is enabled).  
+2. Retrieves current content and saves it (if `SaveOnDispose` is enabled), serialized against any other in-flight save.  
 3. Raises the `Saved` and `DataCleared` events.  
 4. Releases the internal lock.  
 
-After disposal, any method call throws an `ObjectDisposedException`.
+If step 2 fails, the exception is traced and forwarded to `Error` (if subscribed), but `Dispose` itself never throws. After disposal, any method call throws an `ObjectDisposedException`.
 
 </details>
 
 <details>
 <summary>❓ Are async methods fully supported? <b>Yes, with CancellationToken</b> (click to expand)</summary>
 
-Yes. All long-running operations (save, load, hot reload, async read/write) have `Async` variants that support `CancellationToken`. The internal lock also provides async methods.
+Yes. All long-running operations (save, load, hot reload, async read/write, batch writes) have `Async` variants that support `CancellationToken`. The internal lock also provides async methods, and `SetValuesAsync` checks the token before writing each individual value, not just before the final save.
 
 </details>
 
@@ -333,7 +397,7 @@ Use `string?` with `GetValue<string>` – if the key exists and contains text, t
 <details>
 <summary>❓ Can I use NeoIni in a Blazor or ASP.NET Core application? <b>Yes, thread-safe</b> (click to expand)</summary>
 
-Yes. The library is thread-safe and works in any .NET 6+ environment. For web applications, consider using `NeoIniOptions.ReadOnly` for shared configuration files or managing one instance per user.
+Yes. The library is thread-safe and works in any .NET 6+ environment. For web applications, consider using `NeoIniOptions.ReadOnly` for shared configuration files, or share one singleton instance rather than opening the file separately per request — see [[Examples]] (example 13).
 
 </details>
 
