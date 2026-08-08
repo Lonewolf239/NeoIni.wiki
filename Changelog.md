@@ -1,6 +1,23 @@
 # 📜 Changelog · NeoIni
 
 <details open>
+<summary><strong>3.5.0</strong> — August 8, 2026</summary>
+
+#### List of changes
+
+- **Redesigned automatic ("machine-bound") encryption**
+  - The key is no longer derived from the current user name, machine name, and domain — those values are often visible over the network or simply guessable, so a file that only *looked* machine-bound could in practice be decrypted anywhere an attacker could reproduce that string.
+  - It is now derived from a random 256-bit secret generated once and persisted locally (protected with DPAPI, `LocalMachine` scope, on Windows) mixed with a stable hardware/installation identifier (registry `MachineGuid` on Windows, `/etc/machine-id` on Linux).
+  - Still fully automatic — no password is ever requested — and still opens only on the machine it was created on, but no longer reconstructable from publicly observable information. See [Encryption Provider](https://github.com/Lonewolf239/NeoIni/blob/main/docs/ENCRYPTION-PROVIDER.md) for the full threat-model discussion, including what this change does *not* protect against.
+- **File format version bumped to 2** to reflect the new automatic-encryption scheme.
+- **Transparent migration**: opening a version-1 automatically-encrypted file decrypts it with the legacy derivation and, if `UseAutoSave` is enabled, immediately re-saves it under the new scheme — no action required in the common case (see [[Migration Guide]]). Password-based (`EncryptionType.Custom`) files are untouched by this change.
+- **Fixed a crash** (`IOException: File too small to read the requested range`) when constructing an encrypted document over a pre-existing empty or truncated file.
+- **Hardening**: the locally-persisted secret file is now created atomically (closing a first-run race between two processes) and has its permissions restricted on all supported target frameworks, not just `net7.0+`.
+- Fixed the test project referencing a stale published `NeoIni` package instead of the local source, meaning the test suite was not actually validating local changes.
+
+</details>
+
+<details>
 <summary><strong>3.4.4</strong> — August 8, 2026</summary>
 
 #### List of changes

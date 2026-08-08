@@ -237,5 +237,31 @@ See [[Examples]] (example 10) for the full pattern, and [[FAQ]] for why this is 
 
 </details>
 
+<details>
+<summary><b>Migration Guide: automatic encryption redesign in 3.5</b></summary>
+
+Not a compile-time breaking change, and not something you need to act on — this section explains what happens automatically the first time you open an older auto-encrypted file with 3.5+.
+
+<details>
+<summary><b>📌 What changed</b></summary>
+
+`EncryptionType.Auto` no longer derives its key from the current user name, machine name, and domain. Instead it uses a random secret generated once and persisted locally (DPAPI-protected on Windows) mixed with a hardware/installation identifier. The on-disk file format version was bumped from `1` to `2` to record which derivation a given file uses. See [[FAQ]] and [Encryption Provider](https://github.com/Lonewolf239/NeoIni/blob/main/docs/ENCRYPTION-PROVIDER.md) for the full rationale.
+
+</details>
+
+<details>
+<summary><b>🔧 What you need to do</b></summary>
+
+Nothing, in the common case. When `NeoIniDocument` opens a version-1 auto-encrypted file, it:
+
+1. Decrypts it using the old (version-1) derivation.
+2. Immediately re-saves it, which writes it back out as version 2 under the new derivation.
+
+This happens on the very first `Load`/`Reload` (including at construction time), as long as `UseAutoSave` is enabled (the default) — so a single open-and-close is enough to migrate a file in the common case. If `UseAutoSave` is disabled, including via `NeoIniOptions.ReadOnly`, the migration save is deliberately skipped so NeoIni never writes to disk when you've explicitly said it shouldn't: the decrypted data is still returned correctly, but the file stays on version 1 until it's opened with auto-save enabled. `EncryptionType.Custom` files are not affected by any of this, since they never depended on machine identity.
+
+</details>
+
+</details>
+
 ### Need help?
 Refer to the [[FAQ]] or open an issue on GitHub.

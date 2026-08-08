@@ -55,7 +55,7 @@ Console.WriteLine($"Host: {host}, Port: {port}");
 ```csharp
 using NeoIni;
 
-// Auto‑encryption (machine‑bound key, derived from user/machine/domain)
+// Auto‑encryption (machine‑bound key, derived from a locally-persisted secret)
 using NeoIniDocument doc = new("secret.ini", EncryptionType.Auto);
 doc.SetValue("User", "Name", "Alice");
 Console.WriteLine(doc.GetValue("User", "Name", ""));

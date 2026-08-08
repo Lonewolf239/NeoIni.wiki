@@ -63,6 +63,7 @@ Long-term development plan. NeoIni evolves from a single-file INI reader to a un
 | 3.4 | ✅ | **`AsyncReaderWriterLock` extracted** into its own standalone NuGet package, reusable outside of NeoIni. |
 | 3.4.1 – 3.4.3 | ✅ | **Hardening pass**: auto-save re-entrancy fixes, stricter `AddKey`/`RenameKey`/`RenameSection` conflict behavior, UTC-correct `DateTime` round-tripping, and documentation clarifications. |
 | 3.4.4 | ✅ | **Concurrency & consistency fixes**: serialized file writes across auto-save/manual save/dispose, closed a `CreateHumanMode` validation gap, fixed swapped `ChecksumMismatchEventArgs` values, and picked up the `AsyncReaderWriterLock` 1.0.3 disposed-race fix (see [[Changelog]]). |
+| 3.5 | ✅ | **Redesigned automatic encryption**: replaced the user/machine/domain key derivation with a locally-persisted, DPAPI-protected machine secret; bumped the file format to version 2 with transparent migration for existing auto-encrypted files (see [[Changelog]] and [[Migration Guide]]). |
 | 3.x | 🔵 Under consideration | **Streaming provider support**: allow large configurations to be read/written incrementally without loading the entire dataset into memory. |
 | 3.x | 🔵 Under consideration | **Memory-mapped I/O**: optionally use memory-mapped files for very large INI files to improve performance and reduce memory footprint. |
 

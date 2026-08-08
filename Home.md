@@ -14,7 +14,7 @@ doc.SetValue("Database", "Host", "localhost");
 string host = doc.GetValue("Database", "Host", "127.0.0.1");
 ```
 
-**Current version: 3.4.4** — see [[Changelog]] for what's new, or [[Roadmap]] for what's planned next.
+**Current version: 3.5.0** — see [[Changelog]] for what's new, or [[Roadmap]] for what's planned next.
 
 ## Quick navigation
 - [API Reference](https://github.com/Lonewolf239/NeoIni/blob/main/docs/API.md) — complete API documentation (methods, options, events).
@@ -23,7 +23,7 @@ string host = doc.GetValue("Database", "Host", "127.0.0.1");
 - [[Glossary]] — key terms and definitions.
 - [[Documentation Links]] — direct links to all detailed guides (API, mapping, hot reload, etc.).
 - [[Migration Guide]] — how to upgrade to the latest version, including runtime behavior changes that aren't compile-time breaks.
-- [[Changelog]] — full version history, from 3.4.4 back to the very first release.
+- [[Changelog]] — full version history, from 3.5.0 back to the very first release.
 - [[Roadmap]] — future development plans.
 - [[Philosophy]] — the "Black Box" design principle explained.
 

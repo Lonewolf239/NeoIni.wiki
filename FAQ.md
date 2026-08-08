@@ -26,7 +26,7 @@ NeoIni targets **.NET 5, 6, 7, 8, 9, 10** and **.NET Standard 2.0**. This enable
 <details>
 <summary>❓ How do I transfer encrypted files between computers? <b>Use GetEncryptionPassword() or a custom password</b> (click to expand)</summary>
 
-- **Auto-encryption (machine-bound):** the key is generated based on the current user and machine. To transfer such a file, call `GetEncryptionPassword()` on the source computer **before** moving the file, then use the resulting password in the constructor on the target computer:  
+- **Auto-encryption (machine-bound):** since 3.5, the key is derived from a locally-persisted machine secret (see the question below). To transfer such a file, call `GetEncryptionPassword()` on the source computer **before** moving the file, then use the resulting password in the constructor on the target computer:  
 ```csharp
 string pwd = doc.GetEncryptionPassword();   // on source machine
 // on new machine
@@ -35,6 +35,17 @@ var doc2 = new NeoIniDocument("file.ini", pwd);
 - **Custom password:** the password is not stored, so you must remember it. If you used a custom password, simply provide the same string.
 
 > **Note:** `GetEncryptionPassword()` throws `InvalidOperationException` for `EncryptionType.None` and `EncryptionType.Custom` — it only ever returns a real password for `EncryptionType.Auto`, since a custom password is deliberately never persisted.
+
+</details>
+
+<details>
+<summary>❓ What changed about automatic encryption in 3.5? <b>Stronger machine-binding — but it's still not a substitute for a real password</b> (click to expand)</summary>
+
+Before 3.5, the auto-encryption key was derived from the current user name, machine name, and domain — values that are often visible over the network or simply guessable, so a file that only *looked* machine-bound could in practice be decrypted by anyone who could reproduce that string, without ever touching the actual machine. Since 3.5, it's derived from a random secret generated once and stored locally (protected with DPAPI on Windows) mixed with a hardware/installation identifier. This closes that gap: an attacker who only has the file, with no access to the originating machine, can no longer guess or reconstruct the key.
+
+What it still does **not** do — and cannot, by design — is protect against an attacker who already has the same level of local access as the application itself (malware running as the same user, physical access to the machine). A fully automatic scheme, by definition, cannot require a secret that only lives in your head — that's what `EncryptionType.Custom` is for. Auto-encryption raises the bar against remote/network threats; it isn't equivalent to a real password against a local one.
+
+The file format version was bumped to `2` for this change. Existing version-1 auto-encrypted files are migrated automatically and transparently the next time they're opened with `UseAutoSave` enabled (the default) — see [[Migration Guide]]. Files using `EncryptionType.Custom` are unaffected.
 
 </details>
 
@@ -239,7 +250,7 @@ Each `NeoIniDocument` instance owns its own lock and its own in-memory copy of t
 <summary>❓ I get a `MissingEncryptionKeyException` when opening an encrypted file. <b>Provide the correct password</b> (click to expand)</summary>
 
 The file was encrypted with a password, but you did not provide it.  
-- If you used auto-encryption (no password in constructor), the file is bound to the computer/user. Transfer it using the password obtained via `GetEncryptionPassword()`.  
+- If you used auto-encryption (no password in constructor), the file is bound to the machine it was created on. Transfer it using the password obtained via `GetEncryptionPassword()`.  
 - If you used a custom password, pass it to the constructor: `new NeoIniDocument(path, password)`.  
 - If the file was created with a custom encryption provider, ensure the same provider and parameters are used.
 
